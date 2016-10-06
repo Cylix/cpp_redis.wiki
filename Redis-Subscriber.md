@@ -49,3 +49,5 @@ The command is not effectively sent immediately, but stored inside an internal b
 Sends all the commands that have been stored by calling `send()` since the last `commit()` call to the Redis server.
 
 That is, pipelining is supported in a very simple and efficient way: `sub.subscribe(...).psubscribe(...).unsubscribe(...).commit()` will send the 3 commands at once (instead of sending 3 network requests, one for each command, as it would have been done without pipelining).
+
+Pipelined commands are `always` removed from the buffer, even in case of error (for example, calling `commit` while the client is not connected, something that throws an exception).
