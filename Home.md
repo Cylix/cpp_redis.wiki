@@ -10,15 +10,15 @@ Network is based on raw sockets API, making the library really lightweight.
 
 ## Components
 cpp_redis is composed of 3 major parts:
-* A [Redis Client](https://github.com/Cylix/cpp_redis/wiki/Redis-Client) which is the client that provide all the tools to communicate with a Redis Server
-* A [Redis Subscriber](https://github.com/Cylix/cpp_redis/wiki/Redis-Subscriber) which is intended to be used for PUB/SUB communication with a Redis Server
-* [Replies]() that contains the replies returned by the Redis Server
+* A [Redis Client](https://github.com/Cylix/cpp_redis/wiki/Redis-Client), the client that provides communication with a Redis Server
+* A [Redis Subscriber](https://github.com/Cylix/cpp_redis/wiki/Redis-Subscriber) intended to be used for PUB/SUB communication.
+* [Replies](https://github.com/Cylix/cpp_redis/wiki/Replies) that contains the replies returned by the Redis Server
 
 ## Wiki
 The wiki contains documentation for the following elements:
 * [Install](https://github.com/Cylix/cpp_redis/wiki/Install)
 * [Redis Client](https://github.com/Cylix/cpp_redis/wiki/Redis-Client)
 * [Redis Subscriber](https://github.com/Cylix/cpp_redis/wiki/Redis-Subscriber)
-* [Replies]()
+* [Replies](https://github.com/Cylix/cpp_redis/wiki/Replies)
 
 Do not hesitate to reach out to me if you would like to get some documentation about something in particular.
