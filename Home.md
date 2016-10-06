@@ -8,6 +8,12 @@ cpp_redis is a C++11 Asynchronous Redis Client, with support for synchronous ope
 
 Network is based on raw sockets API, making the library really lightweight.
 
+## Components
+cpp_redis is composed of 3 major parts:
+* A [Redis Client]() which is the client that provide all the tools to communicate with a Redis Server
+* A [Redis Subscriber]() which is intended to be used for PUB/SUB communication with a Redis Server
+* [Replies]() that contains the replies returned by the Redis Server
+
 ## Wiki
 The wiki contains documentation for the following elements:
 * [Install](https://github.com/Cylix/cpp_redis/wiki/Install)
