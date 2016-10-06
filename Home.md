@@ -10,7 +10,7 @@ Network is based on raw sockets API, making the library really lightweight.
 
 ## Wiki
 The wiki contains documentation for the following elements:
-* [Install]()
+* [Install](https://github.com/Cylix/cpp_redis/wiki/Install)
 * [Redis Client]()
 * [Redis Subscriber]()
 * [Replies]()
