@@ -41,7 +41,7 @@ cmake .. -DCPP_REDIS_READ_SIZE=4096
 
 ### Building tests
 ```bash
-cmake .. -DBUILD_EXAMPLES=true
+cmake .. -DBUILD_TESTS=true
 ```
 You will also need to install some dependencies required to build the tests (GoogleTest).
 
