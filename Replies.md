@@ -29,15 +29,18 @@ Returns whether the reply is null or not.
 
 ### const std::vector<reply>& as_array(void) const
 Returns the reply as an array.
-Behavior is undefined if the reply is not an array.
+
+Throws cpp_redis::redis_error if the reply is not an array.
 
 ### const std::string& as_string(void) const
 Returns the reply as a string.
-Behavior is undefined if the reply is not a string.
+
+Throws cpp_redis::redis_error if the reply is not a string.
 
 ### int as_integer(void) const
 Returns the reply as an integer.
-Behavior is undefined if the reply is not an integer.
+
+Throws cpp_redis::redis_error if the reply is not an integer.
 
 ### type get_type(void) const
 Return the type of the reply. The possible values are the following:
