@@ -33,10 +33,22 @@ You can change that location by using a dedicated cmake option:
 cmake -DCMAKE_INSTALL_PREFIX=/destination/path ..
 ```
 
+### Remove logging from source code
+By default, logging is disabled until you set `cpp_redis::active_logger`.
+
+However, this does not prevent the presence of lines of code intended for logging and trying to output logs (like `if (active_logger) { active_logger->info(...); }`.
+
+If you wish those lines to be suppressed from the source code (for increasing performance by removing unnecessary checks for example), you can set the CMake variable `NO_LOGGING`.
+
+```bash
+# Remove line of codes relates to logging from source code at compile time
+cmake .. -DNO_LOGGING=1
+```
+
 ### Custom socket read size
 ```bash
- # Change the read size used to read data from sockets (default value: 4096)
-cmake .. -DCPP_REDIS_READ_SIZE=4096
+# Change the read size used to read data from sockets (default value: 4096)
+cmake .. -DREAD_SIZE=4096
 ```
 
 ### Building tests
