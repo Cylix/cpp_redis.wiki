@@ -84,4 +84,8 @@ class my_logger : public cpp_redis::logger_iface {
 };
 ```
 
-Then, just set `cpp_redis::active_logger` with an instance of your custom logger: your custom logger will automatically be used: `cpp_redis::active_logger = std::unique_ptr<my_logger>(new my_logger);`
+Then, just set `cpp_redis::active_logger` with an instance of your custom logger: your custom logger will automatically be used:
+
+```cpp
+cpp_redis::active_logger = std::unique_ptr<my_logger>(new my_logger);
+```
