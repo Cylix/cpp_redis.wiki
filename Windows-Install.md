@@ -29,3 +29,7 @@ Then, you can update your VC++ project configuration:
 * *Linker > Input > Additional Dependencies*: Add `cpp_redis.lib`.
 
 Finally, you just have to include `<cpp_redis/cpp_redis>` in your source files.
+
+# Customizing compilation and installation
+
+Please refer to [this page of the wiki](https://github.com/Cylix/cpp_redis/wiki/Compilation-and-installation-options).
