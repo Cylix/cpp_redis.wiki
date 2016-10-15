@@ -39,7 +39,7 @@ This fixed-size can be configured by setting the `MAX_NB_FDS` CMake variable.
 cmake .. -DMAX_NB_FDS=1024
 ```
 
-# Custom the default number of io_service workers
+# Custom default number of io_service workers
 
 **This option is ignored on Linux and Mac environments.**
 
