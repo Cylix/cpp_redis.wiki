@@ -42,7 +42,7 @@ This can be useful in the case you want dedicated io_service for your clients or
 ## Create a new io_service
 `cpp_redis::network` defines the following function:
 ```cpp
-std::shared_ptr<network::io_service> create_io_service(int max_nb_workers = DEFAULT_NB_IO_SERVICE_WORKERS);
+std::shared_ptr<network::io_service> create_io_service(size_t nb_workers = DEFAULT_NB_IO_SERVICE_WORKERS);
 ```
 
 Therefore, you can create a new io_service from anywhere by calling:
@@ -53,7 +53,7 @@ cpp_redis::network::create_io_service();
 cpp_redis::network::create_io_service(16);
 ```
 
-The optional parameter to `create_io_service` is the maximum number of workers for that io_service.
+The optional parameter to `create_io_service` is the number of workers for that io_service.
 
 On windows, io_service is multithreaded: multiple workers are processing the IO operations and calling the several callbacks.
 
