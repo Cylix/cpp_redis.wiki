@@ -1,5 +1,4 @@
-# Compilation and installation options
-## Custom installation directory
+# Custom installation directory
 By default, the `make install` command will install the library globally in your system (`/usr/lib` for example).
 
 You can change that location by using a dedicated cmake option:
@@ -7,7 +6,7 @@ You can change that location by using a dedicated cmake option:
 cmake -DCMAKE_INSTALL_PREFIX=/destination/path ..
 ```
 
-## Remove logging from source code
+# Remove logging from source code
 By default, logging is disabled until you set `cpp_redis::active_logger`.
 
 However, this does not prevent the presence of lines of code intended for logging and trying to output logs (like `if (active_logger) { active_logger->info(...); }`.
@@ -19,13 +18,13 @@ If you wish those lines to be suppressed from the source code (for increasing pe
 cmake .. -DNO_LOGGING=1
 ```
 
-## Custom socket read size
+# Custom socket read size
 ```bash
 # Change the read size used to read data from sockets (default value: 4096)
 cmake .. -DREAD_SIZE=4096
 ```
 
-## Building tests
+# Building tests
 ```bash
 cmake .. -DBUILD_TESTS=true
 ```
@@ -33,7 +32,7 @@ You will also need to install some dependencies required to build the tests (Goo
 
 This can be done by executing the `install_deps.sh` script, located in the root of the repository. This script installs the dependencies locally: no dependency is installed globally in your system.
 
-## Building examples
+# Building examples
 ```bash
 cmake .. -DBUILD_EXAMPLES=true
 ```
