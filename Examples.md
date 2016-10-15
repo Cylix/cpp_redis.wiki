@@ -1,6 +1,4 @@
-# Examples
-
-## Redis Client
+# Redis Client
 
 ```cpp
 #include <cpp_redis/cpp_redis>
@@ -51,7 +49,7 @@ main(void) {
 }
 ```
 
-## Redis Subscriber
+# Redis Subscriber
 
 ```cpp
 #include <cpp_redis/cpp_redis>
@@ -91,7 +89,7 @@ main(void) {
 }
 ```
 
-## Logger
+# Logger
 
 ```cpp
 #include <cpp_redis/cpp_redis>
