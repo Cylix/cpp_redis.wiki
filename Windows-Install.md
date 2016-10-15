@@ -1,9 +1,7 @@
-# Windows Install
-
-## Requirement
+# Requirement
 * C++11
 
-## Compiling and installing
+# Compiling and installing
 This documentation aims to provide the building steps for a Windows environment containing the following tools:
 * Appropriate terminal/shell
 * Git (throw command-line)
