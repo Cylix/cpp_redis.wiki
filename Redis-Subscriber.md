@@ -15,6 +15,7 @@ Connects to the Redis Server. Connection is done synchronously.
 Throws redis_error in case of failure or if client if already connected.
 
 Also sets the disconnection handler which is called whenever a disconnection has occurred.
+
 Disconnection handler is an `std::function<void(redis_subscriber&)>`.
 
 ## disconnect
@@ -32,19 +33,29 @@ Returns whether the client is connected or not.
 
 ## subscribe
 ```cpp
-redis_subscriber& subscribe(const std::string& channel, const subscribe_callback& callback)
+redis_subscriber& subscribe(const std::string& channel, const subscribe_callback_t& callback, const acknowledgement_callback_t& acknowledgement_callback = nullptr)
 ```
-Subscribes to the given channel and calls subscribe_callback each time a message is published in this channel.
-subscribe_callback is an `std::function<void(const std::string&, const std::string&)>`.
+Subscribes to the given channel and
+* calls acknowledgement_callback once the server has acknowledged about the subscription.
+* calls subscribe_callback each time a message is published in this channel.
+
+`subscribe_callback_t` is an `std::function<void(const std::string& channel, const std::string& message)>`.
+
+`acknowledgement_callback_t` is an `std::function<void(int nb_channel_subscribed)>`.
 
 The command is not effectively sent immediately, but stored inside an internal buffer until `commit()` is called.
 
 ## psubscribe
 ```cpp
-redis_subscriber& psubscribe(const std::string& pattern, const subscribe_callback& callback)
+redis_subscriber& psubscribe(const std::string& pattern, const subscribe_callback_t& callback, const acknowledgement_callback_t& acknowledgement_callback = nullptr)
 ```
-PSubscribes to the given pattern and calls subscribe_callback each time a message is published in a channel matching the pattern.
-subscribe_callback is an `std::function<void(const std::string&, const std::string&)>`.
+PSubscribes to the given pattern and:
+* calls acknowledgement_callback once the server has acknowledged about the subscription.
+* calls subscribe_callback each time a message is published in a channel matching the pattern.
+
+`subscribe_callback_t` is an `std::function<void(const std::string& channel, const std::string& message)>`.
+
+`acknowledgement_callback_t` is an `std::function<void(int nb_channel_subscribed)>`.
 
 The command is not effectively sent immediately, but stored inside an internal buffer until `commit()` is called.
 
