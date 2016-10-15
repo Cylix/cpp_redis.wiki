@@ -1,9 +1,7 @@
-# Mac & Linux Install
-
-## Requirement
+# Requirement
 * C++11
 
-## Compiling and installing
+# Compiling and installing
 The library is based on `cmake` for the compilation. In order to build the library, follow these steps:
 
 ```bash
