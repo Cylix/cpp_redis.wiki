@@ -1,35 +1,48 @@
-# Redis Client
-
 `cpp_redis::redis_client` is the class providing communication with a Redis server.
 
 It is meant to be used for sending commands to the remote server and receiving its replies.
 
 The client support `asynchronous` requests, as well as `synchronous` ones. Moreover, `commands pipelining` is supported.
 
-## Methods
+# Methods
 
-### void connect(const std::string& host = "127.0.0.1", unsigned int port = 6379, const disconnection_handler& handler = nullptr)
+## connect
+```cpp
+void connect(const std::string& host = "127.0.0.1", unsigned int port = 6379, const disconnection_handler& handler = nullptr)
+```
 Connects to the Redis Server. Connection is done synchronously.
 Throws redis_error in case of failure or if client if already connected.
 
 Also sets the disconnection handler which is called whenever a disconnection has occurred.
 Disconnection handler is an `std::function<void(redis_client&)>`.
 
-### void disconnect(void)
+## disconnect
+```cpp
+void disconnect(void)
+```
 Disconnects client from remote host.
 Throws redis_error if client is not connected to any server.
 
-### bool is_connected(void)
+## is_connected
+```cpp
+bool is_connected(void)
+```
 Returns whether the client is connected or not.
 
-### redis_client& send(const std::vector<std::string>& redis_cmd, const reply_callback& callback = nullptr)
+## send
+```cpp
+redis_client& send(const std::vector<std::string>& redis_cmd, const reply_callback& callback = nullptr)
+```
 Sends a command and sets the callback which has to be called when the reply has been received.
 If `nullptr` is passed as callback, command is executed and no callback will be called.
 Reply callback is an `std::function<void(reply&)>`.
 
 The command is not effectively sent immediately, but stored inside an internal buffer until `commit()` is called.
 
-### redis_client& commit(void)
+## commit
+```cpp
+redis_client& commit(void)
+```
 Sends all the commands that have been stored by calling `send()` since the last `commit()` call to the redis server.
 
 That is, pipelining is supported in a very simple and efficient way: `client.send(...).send(...).send(...).commit()` will send the 3 commands at once (instead of sending 3 network requests, one for each command, as it would have been done without pipelining).
@@ -42,7 +55,7 @@ Another version of `commit()`, `sync_commit()`, provides a synchronous version o
 
 `sync_commit()` also support timeout, using `std::chrono`: `client.sync_commit(std::chrono::milliseconds(100));`.
 
-### Commands
+## Commands
 The following list contains all the supported commands. If a command is missing or that the method to call that command is not convenient, please consider using the `send()` method directly.
 
 All the following member functions are wrappers for the `send()` function to provide more code clarity.
