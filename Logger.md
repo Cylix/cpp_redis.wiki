@@ -1,10 +1,8 @@
-# Logger
-
 `cpp_redis` provides a flexible way to setup logging.
 
 By default, the library logs nothing. However, it is possible to set a logger of your choice (either provided by the library or a custom one).
 
-## cpp_redis::active_logger
+# cpp_redis::active_logger
 `cpp_redis::active_logger` is the variable that contains the instance of the current logger.
 
 `active_logger` is defined as follows: `extern std::unique_ptr<logger_iface> active_logger`, within `includes/logger.hpp`.
@@ -15,7 +13,7 @@ Please not that:
 * Setting and getting the value of `active_logger` is not thread_safe. Thus, it is preferable to access and modify `active_logger` before using `cpp_redis` inside your program.
 * By default, `active_logger` is set to `nullptr`, meaning that no logger is used.
 
-## Using the provided logger
+# Using the provided logger
 `cpp_redis` provides a default logger: `cpp_redis::logger`.
 
 You can use it by using this line of code:
@@ -47,7 +45,7 @@ This logger uses a mutex to provide clean output in the multithreaded context of
    <img src="https://raw.githubusercontent.com/Cylix/cpp_redis/master/assets/images/cpp_redis_logger.png"/>
 </p>
 
-## Using your own logger
+# Using your own logger
 You can create and use your custom logger.
 
 `cpp_redis` provides an interface `logger_iface`, defined in `includes/logger.hpp`:
