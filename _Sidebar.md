@@ -1,5 +1,6 @@
-* [Mac & Linux Install](https://github.com/Cylix/cpp_redis/wiki/Mac-&-Linux-Install)
-* [Windows Install](https://github.com/Cylix/cpp_redis/wiki/Windows-Install)
+* [Installation](https://github.com/Cylix/cpp_redis/wiki/Installation)
+* * [Mac & Linux Install](https://github.com/Cylix/cpp_redis/wiki/Mac-&-Linux-Install)
+* * [Windows Install](https://github.com/Cylix/cpp_redis/wiki/Windows-Install)
 * [Compilation Customization](https://github.com/Cylix/cpp_redis/wiki/Compilation-and-installation-options)
 * [Redis Client](https://github.com/Cylix/cpp_redis/wiki/Redis-Client)
 * [Redis Subscriber](https://github.com/Cylix/cpp_redis/wiki/Redis-Subscriber)
