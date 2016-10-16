@@ -3,47 +3,40 @@
 ```cpp
 #include <cpp_redis/cpp_redis>
 
-#include <signal.h>
 #include <iostream>
-
-volatile std::atomic_bool should_exit(false);
-cpp_redis::redis_client client;
-
-void
-sigint_handler(int) {
-  std::cout << "disconnected (sigint handler)" << std::endl;
-  client.disconnect();
-  should_exit = true;
-}
 
 int
 main(void) {
-  client.connect("127.0.0.1", 6379, [] (cpp_redis::redis_client&) {
+  //! Enable logging
+  cpp_redis::active_logger = std::unique_ptr<cpp_redis::logger>(new cpp_redis::logger);
+
+  cpp_redis::redis_client client;
+
+  client.connect("127.0.0.1", 6379, [](cpp_redis::redis_client&) {
     std::cout << "client disconnected (disconnection handler)" << std::endl;
-    should_exit = true;
   });
 
   // same as client.send({ "SET", "hello", "42" }, ...)
-  client.set("hello", "42", [] (cpp_redis::reply& reply) {
-    std::cout << reply.as_string() << std::endl;
+  client.set("hello", "42", [](cpp_redis::reply& reply) {
+    std::cout << "set hello 42: " << reply.as_string() << std::endl;
   });
   // same as client.send({ "DECRBY", "hello", 12 }, ...)
-  client.decrby("hello", 12, [] (cpp_redis::reply& reply) {
-    std::cout << reply.as_integer() << std::endl;
+  client.decrby("hello", 12, [](cpp_redis::reply& reply) {
+    std::cout << "decrby hello 12: " << reply.as_integer() << std::endl;
   });
   // same as client.send({ "GET", "hello" }, ...)
-  client.get("hello", [] (cpp_redis::reply& reply) {
-    std::cout << reply.as_string() << std::endl;
+  client.get("hello", [](cpp_redis::reply& reply) {
+    std::cout << "get hello: " << reply.as_string() << std::endl;
   });
+
   // commands are pipelined and only sent when client.commit() is called
-  client.commit();
+  // client.commit();
+
   // synchronous commit, no timeout
-  // client.sync_commit();
+  client.sync_commit();
+
   // synchronous commit, timeout
   // client.sync_commit(std::chrono::milliseconds(100));
-
-  signal(SIGINT, &sigint_handler);
-  while (not should_exit);
 
   return 0;
 }
@@ -54,36 +47,38 @@ main(void) {
 ```cpp
 #include <cpp_redis/cpp_redis>
 
-#include <signal.h>
 #include <iostream>
+#include <signal.h>
 
 volatile std::atomic_bool should_exit(false);
-cpp_redis::redis_subscriber sub;
 
 void
 sigint_handler(int) {
-  std::cout << "disconnected (sigint handler)" << std::endl;
-  sub.disconnect();
   should_exit = true;
 }
 
 int
 main(void) {
+  //! Enable logging
+  cpp_redis::active_logger = std::unique_ptr<cpp_redis::logger>(new cpp_redis::logger);
+
+  cpp_redis::redis_subscriber sub;
+
   sub.connect("127.0.0.1", 6379, [](cpp_redis::redis_subscriber&) {
     std::cout << "sub disconnected (disconnection handler)" << std::endl;
     should_exit = true;
   });
 
-  sub.subscribe("some_chan", [] (const std::string& chan, const std::string& msg) {
+  sub.subscribe("some_chan", [](const std::string& chan, const std::string& msg) {
     std::cout << "MESSAGE " << chan << ": " << msg << std::endl;
   });
-  sub.psubscribe("*", [] (const std::string& chan, const std::string& msg) {
+  sub.psubscribe("*", [](const std::string& chan, const std::string& msg) {
     std::cout << "PMESSAGE " << chan << ": " << msg << std::endl;
   });
   sub.commit();
 
   signal(SIGINT, &sigint_handler);
-  while (not should_exit);
+  while (!should_exit) {}
 
   return 0;
 }
