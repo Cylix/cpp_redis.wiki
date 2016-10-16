@@ -4,6 +4,34 @@ That is, `cpp_redis::reply` objects are passed as parameters of commands callbac
 
 # Methods
 
+## ok
+```cpp
+bool ok(void) const
+```
+Returns true if the reply is not an error (same as `!is_error()`).
+
+## ko
+```cpp
+bool ko(void) const
+```
+Returns true if the reply is an error (same as `is_error()`).
+
+## error
+```cpp
+const std::string& error(void) const
+```
+Returns the error if the reply is an error (same as `as_string()`)
+
+Throws cpp_redis::redis_error if the reply is not an error.
+
+## implicit bool conversion operator
+```cpp
+operator bool(void) const
+```
+Implicit conversion of reply into bool.
+
+Returns true if the reply is not null and not an error (same as `!is_null() && is_ok()`).
+
 ## is_array
 ```cpp
 bool is_array(void) const
