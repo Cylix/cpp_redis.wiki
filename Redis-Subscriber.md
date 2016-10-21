@@ -41,7 +41,7 @@ Subscribes to the given channel and
 
 `subscribe_callback_t` is an `std::function<void(const std::string& channel, const std::string& message)>`.
 
-`acknowledgement_callback_t` is an `std::function<void(int nb_channel_subscribed)>`.
+`acknowledgement_callback_t` is an `std::function<void(int64_t nb_channel_subscribed)>`.
 
 The command is not effectively sent immediately, but stored inside an internal buffer until `commit()` is called.
 
@@ -55,7 +55,7 @@ PSubscribes to the given pattern and:
 
 `subscribe_callback_t` is an `std::function<void(const std::string& channel, const std::string& message)>`.
 
-`acknowledgement_callback_t` is an `std::function<void(int nb_channel_subscribed)>`.
+`acknowledgement_callback_t` is an `std::function<void(int64_t nb_channel_subscribed)>`.
 
 The command is not effectively sent immediately, but stored inside an internal buffer until `commit()` is called.
 
