@@ -10,11 +10,11 @@ Please refer to [this part of the wiki](https://github.com/Cylix/cpp_redis/wiki/
 # cpp_redis::active_logger
 `cpp_redis::active_logger` is the variable that contains the instance of the current logger.
 
-`active_logger` is defined as follows: `extern std::unique_ptr<logger_iface> active_logger`, within `includes/logger.hpp`.
+`active_logger` is defined as follows: `extern std::unique_ptr<logger_iface> active_logger`, within `includes/cpp_redis/logger.hpp`.
 
 This variable can be reset to store the instance of your logger.
 
-Please not that:
+Please note that:
 * Setting and getting the value of `active_logger` is not thread_safe. Thus, it is preferable to access and modify `active_logger` before using `cpp_redis` inside your program.
 * By default, `active_logger` is set to `nullptr`, meaning that no logger is used.
 
