@@ -92,7 +92,7 @@ Throws cpp_redis::redis_error if the reply is not a string.
 
 ## as_integer
 ```cpp
-int as_integer(void) const
+int64_t as_integer(void) const
 ```
 Returns the reply as an integer.
 
