@@ -53,7 +53,7 @@ This logger uses a mutex to provide clean output in the multithreaded context of
 # Using your own logger
 You can create and use your custom logger.
 
-`cpp_redis` provides an interface `logger_iface`, defined in `includes/logger.hpp`:
+`cpp_redis` provides an interface `logger_iface`, defined in `includes/cpp_redis/logger.hpp`:
 
 ```cpp
 class logger_iface {
