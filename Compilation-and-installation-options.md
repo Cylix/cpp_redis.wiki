@@ -24,35 +24,18 @@ cmake .. -DLOGGING_ENABLED=1
 cmake .. -DREAD_SIZE=4096
 ```
 
-# Custom maximum number of polled FDs
+# Custom number of io_service workers
 
-**This option is ignored on Windows.**
+The io_service is multithreaded: multiple workers are in charged of IO operations and call the underlying read and write callbacks.
 
-On Linux & Mac, `cpp_redis` handles IO by using the `poll` syscall.
-
-`poll` receives an array of FDs as a parameter. `cpp_redis` uses a fixed-size array of FD.
-
-This fixed-size can be configured by setting the `MAX_NB_FDS` CMake variable.
+You can configure the number of workers assigned to the io_service by setting the `IO_SERVICE_NB_WORKERS` CMake variable.
 
 ```bash
-# Change the maximum number of polled FDs (default value: 1024)
-cmake .. -DMAX_NB_FDS=1024
+# Change the default number of io_service workers (default value: 1)
+cmake .. -DIO_SERVICE_NB_WORKERS=1
 ```
 
-# Custom default number of io_service workers
-
-**This option is ignored on Linux and Mac environments.**
-
-On Windows, the io_service is multithreaded: multiple workers are in charged of IO operations and call the underlying read and write callbacks.
-
-You can configure the default number of workers assigned to the io_service by setting the `DEFAULT_NB_IO_SERVICE_WORKERS` CMake variable.
-
-```bash
-# Change the default number of io_service workers (default value: 16)
-cmake .. -DDEFAULT_NB_IO_SERVICE_WORKERS=16
-```
-
-To learn more about `cpp_redis io_service`, please refer to [the dedicated wiki page](https://github.com/Cylix/cpp_redis/wiki/IO-Service).
+To learn more about `tacopie io_service`, please refer to [the dedicated wiki page](https://github.com/Cylix/tacopie/wiki/IO-Service).
 
 # Building tests
 ```bash
