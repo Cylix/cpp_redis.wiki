@@ -15,6 +15,8 @@ The library is based on `cmake` for the compilation. In order to build the libra
 git clone https://github.com/Cylix/cpp_redis.git
 # Go inside the the project directory
 cd cpp_redis
+# Get tacopie submodule
+git submodule init && git submodule update
 # Generate the Makefile using CMake
 cmake .
 ```
@@ -24,9 +26,9 @@ This will generate a `cpp_redis.sln` file (that is, a Visual Studio solution).
 * Build the solution in the configuration (Debug, Release, ...) and for the platform (32, 64) of your choice.
 
 Then, you can update your VC++ project configuration:
-* *VC++ Directories > Include Directories*: Add `CPP_REDIS_FOLDER_PATH/includes` (with the appropriate value of `CPP_REDIS_FOLDER_PATH`).
+* *VC++ Directories > Include Directories*: Add `CPP_REDIS_FOLDER_PATH/includes` and `CPP_REDIS_FOLDER_PATH/tacopie/includes` (with the appropriate value of `CPP_REDIS_FOLDER_PATH`).
 * *VC++ Directories > Library Directories*: Add `CPP_REDIS_FOLDER_PATH/{Debug|Release|...}/` (with the appropriate value of `CPP_REDIS_FOLDER_PATH` and configuration).
-* *Linker > Input > Additional Dependencies*: Add `cpp_redis.lib`.
+* *Linker > Input > Additional Dependencies*: Add `cpp_redis.lib` and `tacopie.lib`.
 
 Finally, you just have to include `<cpp_redis/cpp_redis>` in your source files.
 
