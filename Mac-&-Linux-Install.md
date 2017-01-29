@@ -9,6 +9,8 @@ The library is based on `cmake` for the compilation. In order to build the libra
 git clone https://github.com/Cylix/cpp_redis.git
 # Go inside the the project directory
 cd cpp_redis
+# Get tacopie submodule
+git submodule init && git submodule update
 # Create a build directory and move into it
 mkdir build && cd build
 # Generate the Makefile using CMake
@@ -19,7 +21,7 @@ make
 make install
 ```
 
-Then, you just have to include `<cpp_redis/cpp_redis>` in your source files and link the `cpp_redis` library with your project.
+Then, you just have to include `<cpp_redis/cpp_redis>` in your source files and link the `cpp_redis` and `tacopie` libraries with your project.
 
 # Customizing compilation and installation
 
