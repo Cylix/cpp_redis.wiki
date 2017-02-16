@@ -37,6 +37,15 @@ cmake .. -DIO_SERVICE_NB_WORKERS=1
 
 To learn more about `tacopie io_service`, please refer to [the dedicated wiki page](https://github.com/Cylix/tacopie/wiki/IO-Service).
 
+# Windows Runtime Library configuration
+By default, cpp_redis is compiled using the /MT Runtime Library configuration.
+
+You can use the `MSVC_RUNTIME_LIBRARY_CONFIG` Cmake variable to override this setting and choose the Runtime Library of your choice (/MT, /MD, /MTd, /MDd, ...).
+
+```bash
+cmake .. -DMSVC_RUNTIME_LIBRARY_CONFIG=/MD
+```
+
 # Building tests
 ```bash
 cmake .. -DBUILD_TESTS=true
