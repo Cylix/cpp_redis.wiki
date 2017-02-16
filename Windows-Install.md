@@ -35,3 +35,17 @@ Finally, you just have to include `<cpp_redis/cpp_redis>` in your source files.
 # Customizing compilation and installation
 
 Please refer to [this page of the wiki](https://github.com/Cylix/cpp_redis/wiki/Compilation-and-installation-options).
+
+# Special note
+
+If you have a warning like the following when trying to link the library with your project:
+
+```
+error LNK2038: mismatch detected for 'RuntimeLibrary': value 'MTd_StaticDebug' doesn't match value 'MDd_DynamicDebug'
+```
+
+This is because there is a conflict between the Runtime Library used to compile cpp_redis and the Runtime Library used by another library you are using.
+
+By default, cpp_redis is compiled using /MT mode, but you can use the `MSVC_RUNTIME_LIBRARY_CONFIG` cmake variable to override this setting.
+
+Please refer to [this page of the wiki](https://github.com/Cylix/cpp_redis/wiki/Compilation-and-installation-options).
