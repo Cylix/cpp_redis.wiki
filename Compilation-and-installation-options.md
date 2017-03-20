@@ -50,9 +50,6 @@ cmake .. -DMSVC_RUNTIME_LIBRARY_CONFIG=/MD
 ```bash
 cmake .. -DBUILD_TESTS=true
 ```
-You will also need to install some dependencies required to build the tests (GoogleTest).
-
-This can be done by executing the `install_deps.sh` script, located in the root of the repository. This script installs the dependencies locally: no dependency is installed globally in your system.
 
 # Building examples
 ```bash
