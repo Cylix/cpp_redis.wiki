@@ -14,7 +14,7 @@ git submodule init && git submodule update
 # Create a build directory and move into it
 mkdir build && cd build
 # Generate the Makefile using CMake
-cmake ..
+cmake .. -DCMAKE_BUILD_TYPE=Release
 # Build the library
 make
 # Install the library
