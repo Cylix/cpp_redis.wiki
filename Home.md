@@ -24,7 +24,6 @@ The wiki contains documentation for the following elements:
 * [Redis Subscriber](https://github.com/Cylix/cpp_redis/wiki/Redis-Subscriber)
 * [Replies](https://github.com/Cylix/cpp_redis/wiki/Replies)
 * [Logger](https://github.com/Cylix/cpp_redis/wiki/Logger)
-* [IO Service](https://github.com/Cylix/cpp_redis/wiki/IO-Service)
 * [Examples](https://github.com/Cylix/cpp_redis/wiki/Examples)
 
 Do not hesitate to reach out to me if you would like to get some documentation about something in particular.
