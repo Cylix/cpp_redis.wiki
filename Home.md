@@ -21,7 +21,7 @@ cpp_redis is composed of 4 major parts:
 The wiki contains documentation for the following elements:
 * [Installation](https://github.com/Cylix/cpp_redis/wiki/Installation)
 * [Compilation Customization](https://github.com/Cylix/cpp_redis/wiki/Compilation-and-installation-options)
-* [Setting up your network module](https://github.com/Cylix/cpp_redis/wiki/Setting-up-your-network-module)
+* [Custom network module](https://github.com/Cylix/cpp_redis/wiki/Custom-network-module)
 * [Redis Client](https://github.com/Cylix/cpp_redis/wiki/Redis-Client)
 * [Redis Subscriber](https://github.com/Cylix/cpp_redis/wiki/Redis-Subscriber)
 * [Future Client](https://github.com/Cylix/cpp_redis/wiki/Future-Client)
