@@ -6,7 +6,7 @@ The main difference is that the commands do not require a callback as a paramete
 
 It is meant to be used for sending commands to the remote server and receiving its replies.
 
-The client obviously supports `asynchronous` requests, as well as `synchronous` ones. Moreover, `commands pipelining` is supported.
+The client supports `asynchronous` requests, as well as `synchronous` ones. Moreover, `commands pipelining` is supported.
 
 # Methods
 
