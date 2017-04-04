@@ -121,3 +121,7 @@ struct write_result {
 where:
 * `success` is whether the operation was successful or not
 * `size` contains the number of bytes written
+
+## Specify your TCP client
+
+*To be written*
