@@ -122,6 +122,27 @@ where:
 * `success` is whether the operation was successful or not
 * `size` contains the number of bytes written
 
-## Specify your TCP client
+# Use your custom TCP client with cpp_redis
 
-*To be written*
+The last step is to simply use the tcp_client you just have just created with `cpp_redis`.
+
+When compiling with `USE_CUSTOM_TCP_CLIENT`, the default constructors of `redis_client`, `redis_subscriber`, `future_client` are disabled and you must you another constructor instead:
+
+* redis_client
+```cpp
+explicit redis_client(const std::shared_ptr<network::tcp_client_iface>& tcp_client);
+```
+
+* redis_subscriber
+```cpp
+explicit redis_subscriber(const std::shared_ptr<network::tcp_client_iface>& tcp_client);
+```
+
+* future_client
+```cpp
+explicit future_client(const std::shared_ptr<network::tcp_client_iface>& tcp_client);
+```
+
+Each of these constructors simply takes a `shared_ptr` to a `tcp_client_iface` to be initialized: simply pass in a `shared_ptr` to your custom TCP client.
+
+That's it, you are all set and can start using `cpp_redis` with your chosen TCP client library!
