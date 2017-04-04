@@ -55,6 +55,29 @@ Another version of `commit()`, `sync_commit()`, provides a synchronous version o
 
 `sync_commit()` also support timeout, using `std::chrono`: `client.sync_commit(std::chrono::milliseconds(100));`.
 
+## set_callback_runner
+```cpp
+redis_client& set_callback_runner(const std::function<void(reply&, const reply_callback_t& callback)>& callback_runner)
+```
+
+`set_callback_runner` is a method that allows you to take set a callback which is executed whenever a reply callback is going to be executed and allows you to run this reply callback by yourself.
+
+This can be useful in the case you need to execute pre and after callback hooks.
+
+`set_callback_runner` sets the callback runner globally to the `redis_client` instance, meaning that all replies callbacks will have to be run by the callback_runner since the `redis_client` will not run any callbacks by himself.
+
+Basically, without callback_runner, the workflow is the following:
+```
+[Send Command]->[Commit]->[Receive Reply]->[Execute Callback]
+```
+
+With callback_runner, the workflow is the following:
+```
+[Send Command]->[Commit]->[Receive Reply]->[Execute Callback Runner]
+```
+
+`callback runner` takes as parameter the reply and the callback associated to that reply and meant to be called.
+
 ## Commands
 The following list contains all the supported commands. If a command is missing or that the method to call that command is not convenient, please consider using the `send()` method directly.
 
