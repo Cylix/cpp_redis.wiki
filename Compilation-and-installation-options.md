@@ -56,6 +56,9 @@ cmake .. -DBUILD_TESTS=true
 cmake .. -DBUILD_EXAMPLES=true
 ```
 
-# Specify your custom library
+# Use your custom TCP client instead of tacopie
+```bash
+cmake .. -DUSE_CUSTOM_TCP_CLIENT=true
+```
 
-*To be written*
+Please refer to `Custom Network Module` [wiki page](https://github.com/Cylix/cpp_redis/wiki/Custom-network-module) for more information about how to use your own TCP client library in place of `tacopie`.
