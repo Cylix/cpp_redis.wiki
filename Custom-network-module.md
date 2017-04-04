@@ -33,10 +33,7 @@ virtual void disconnect(bool wait_for_removal = false) = 0;
 ```
 Disconnect the TCP client.
 
-If `wait_for_removal` is set to true, `disconnect` should not return until the `tcp_client` has been removed entirely from the underlying `io_service` if any.
-
-This parameter can be ignored if it is not relevant to your implementation.
-It is actually used for `tacopie` but might be removed in the future to make it more generic.
+If `wait_for_removal` is set to true, `disconnect` blocks until the underlying TCP client has been effectively removed from the `io_service` (if any) and that all the underlying callbacks have completed.
 
 ### is_connected
 ```cpp
