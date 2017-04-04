@@ -60,7 +60,7 @@ Another version of `commit()`, `sync_commit()`, provides a synchronous version o
 redis_client& set_callback_runner(const std::function<void(reply&, const reply_callback_t& callback)>& callback_runner)
 ```
 
-`set_callback_runner` is a method that allows you to take set a callback which is executed whenever a reply callback is going to be executed and allows you to run this reply callback by yourself.
+`set_callback_runner` is a method that allows you to set a callback which is executed whenever a reply callback is going to be executed and allows you to run this reply callback by yourself.
 
 This can be useful in the case you need to execute pre and after callback hooks.
 
