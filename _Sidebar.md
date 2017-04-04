@@ -2,6 +2,7 @@
 * [Compilation Customization](https://github.com/Cylix/cpp_redis/wiki/Compilation-and-installation-options)
 * [Redis Client](https://github.com/Cylix/cpp_redis/wiki/Redis-Client)
 * [Redis Subscriber](https://github.com/Cylix/cpp_redis/wiki/Redis-Subscriber)
+* [Future Client](https://github.com/Cylix/cpp_redis/wiki/Future-Client)
 * [Replies](https://github.com/Cylix/cpp_redis/wiki/Replies)
 * [Logger](https://github.com/Cylix/cpp_redis/wiki/Logger)
 * [Examples](https://github.com/Cylix/cpp_redis/wiki/Examples)
