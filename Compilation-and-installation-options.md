@@ -55,3 +55,7 @@ cmake .. -DBUILD_TESTS=true
 ```bash
 cmake .. -DBUILD_EXAMPLES=true
 ```
+
+# Specify your custom library
+
+*To be written*
