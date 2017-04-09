@@ -14,7 +14,9 @@ The client support `asynchronous` requests, as well as `synchronous` ones. Moreo
 ```cpp
 void connect(const std::string& host = "127.0.0.1", unsigned int port = 6379, const disconnection_handler& handler = nullptr)
 ```
+
 ** Description **
+
 Connects to the Redis Server. Connection is done synchronously.
 Throws redis_error in the case of a failure or if the client is already connected.
 
@@ -22,12 +24,14 @@ Also, sets the disconnection handler which is called whenever a disconnection ha
 Disconnection handler is an `std::function<void(redis_client&)>`.
 
 ** Parameters **
+
 |Type|Name|Description|
 |----|----|-----------|
 |const std::string&|host|Host to be connected to|
 |unsigned int|port|Port of the hot to be connected to|
 
 ** Return Value **
+
 None.
 
 
@@ -37,14 +41,18 @@ None.
 ```cpp
 void disconnect(void)
 ```
+
 ** Description **
+
 Disconnects client from remote host.
 Throws redis_error if the client is not connected to any server.
 
 ** Parameters **
+
 None.
 
 ** Return value **
+
 None.
 
 
@@ -55,13 +63,17 @@ None.
 ```cpp
 bool is_connected(void)
 ```
+
 ** Description **
+
 Returns whether the client is connected or not.
 
 ** Parameters **
+
 None.
 
 ** Return value **
+
 Whether the client is connected or not.
 
 
@@ -71,7 +83,9 @@ Whether the client is connected or not.
 ```cpp
 redis_client& send(const std::vector<std::string>& redis_cmd, const reply_callback& callback = nullptr)
 ```
+
 ** Description **
+
 Sends a command and sets the callback which has to be called when the reply has been received.
 If `nullptr` is passed as callback, command is executed and no callback will be called.
 Reply callback is an `std::function<void(reply&)>`.
@@ -79,12 +93,14 @@ Reply callback is an `std::function<void(reply&)>`.
 The command is not effectively sent immediately but stored in an internal buffer until `commit()` is called.
 
 ** Parameters **
+
 |Type|Name|Description|
 |----|----|-----------|
 |const std::vector<std::string>&|redis_cmd|Vector of std::string containing the command to be executed. Each item in the vector is supposed to be one `word` of the command like `{ "GET", "hello" }`|
 |const reply_callback&|callback|Callback to be executed once reply has been received by the redis server|
 
 ** Return value **
+
 Reference to the current instance of the redis_client.
 
 
@@ -94,7 +110,9 @@ Reference to the current instance of the redis_client.
 ```cpp
 redis_client& commit(void)
 ```
+
 ** Description **
+
 Sends all the commands that have been stored by calling `send()` since the last `commit()` call to the redis server.
 
 That is, pipelining is supported in a very simple and efficient way: `client.send(...).send(...).send(...).commit()` will send the 3 commands at once (instead of sending 3 network requests, one for each command, as it would have been done without pipelining).
@@ -108,10 +126,11 @@ Another version of `commit()`, `sync_commit()`, provides a synchronous version o
 `sync_commit()` also support timeout, using `std::chrono`: `client.sync_commit(std::chrono::milliseconds(100));`.
 
 ** Parameters **
-|Type|Name|Description|
+
 None.
 
 ** Return value **
+
 Reference to the current instance of the redis_client.
 
 
@@ -122,6 +141,8 @@ Reference to the current instance of the redis_client.
 ```cpp
 redis_client& set_callback_runner(const std::function<void(reply&, const reply_callback_t& callback)>& callback_runner)
 ```
+
+** Description **
 
 `set_callback_runner` is a method that allows you to set a callback which is executed whenever a reply callback is going to be executed and allows you to run this reply callback by yourself.
 
@@ -142,11 +163,13 @@ With callback_runner, the workflow is the following:
 `callback runner` takes as a parameter the reply and the callback associated to that reply and meant to be called.
 
 ** Parameters **
+
 |Type|Name|Description|
 |----|----|-----------|
 |const std::function<void(reply&, const reply_callback_t& callback)>&|callback_runner|Callback to be executed once each command reply is received|
 
 ** Return value **
+
 Reference to the current instance of the redis_client.
 
 
