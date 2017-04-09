@@ -15,7 +15,7 @@ The client support `asynchronous` requests, as well as `synchronous` ones. Moreo
 void connect(const std::string& host = "127.0.0.1", unsigned int port = 6379, const disconnection_handler& handler = nullptr)
 ```
 
-** Description **
+**Description**
 
 Connects to the Redis Server. Connection is done synchronously.
 Throws redis_error in the case of a failure or if the client is already connected.
@@ -23,14 +23,14 @@ Throws redis_error in the case of a failure or if the client is already connecte
 Also, sets the disconnection handler which is called whenever a disconnection has occurred.
 Disconnection handler is an `std::function<void(redis_client&)>`.
 
-** Parameters **
+**Parameters**
 
 |Type|Name|Description|
 |----|----|-----------|
 |const std::string&|host|Host to be connected to|
 |unsigned int|port|Port of the hot to be connected to|
 
-** Return Value **
+**Return Value**
 
 None.
 
@@ -42,16 +42,16 @@ None.
 void disconnect(void)
 ```
 
-** Description **
+**Description**
 
 Disconnects client from remote host.
 Throws redis_error if the client is not connected to any server.
 
-** Parameters **
+**Parameters**
 
 None.
 
-** Return value **
+**Return value**
 
 None.
 
@@ -64,15 +64,15 @@ None.
 bool is_connected(void)
 ```
 
-** Description **
+**Description**
 
 Returns whether the client is connected or not.
 
-** Parameters **
+**Parameters**
 
 None.
 
-** Return value **
+**Return value**
 
 Whether the client is connected or not.
 
@@ -84,7 +84,7 @@ Whether the client is connected or not.
 redis_client& send(const std::vector<std::string>& redis_cmd, const reply_callback& callback = nullptr)
 ```
 
-** Description **
+**Description**
 
 Sends a command and sets the callback which has to be called when the reply has been received.
 If `nullptr` is passed as callback, command is executed and no callback will be called.
@@ -92,7 +92,7 @@ Reply callback is an `std::function<void(reply&)>`.
 
 The command is not effectively sent immediately but stored in an internal buffer until `commit()` is called.
 
-** Parameters **
+**Parameters**
 
 |Type|Name|Description|
 |----|----|-----------|
@@ -111,7 +111,7 @@ Reference to the current instance of the redis_client.
 redis_client& commit(void)
 ```
 
-** Description **
+**Description**
 
 Sends all the commands that have been stored by calling `send()` since the last `commit()` call to the redis server.
 
@@ -125,11 +125,11 @@ Another version of `commit()`, `sync_commit()`, provides a synchronous version o
 
 `sync_commit()` also support timeout, using `std::chrono`: `client.sync_commit(std::chrono::milliseconds(100));`.
 
-** Parameters **
+**Parameters**
 
 None.
 
-** Return value **
+**Return value**
 
 Reference to the current instance of the redis_client.
 
@@ -142,7 +142,7 @@ Reference to the current instance of the redis_client.
 redis_client& set_callback_runner(const std::function<void(reply&, const reply_callback_t& callback)>& callback_runner)
 ```
 
-** Description **
+**Description**
 
 `set_callback_runner` is a method that allows you to set a callback which is executed whenever a reply callback is going to be executed and allows you to run this reply callback by yourself.
 
@@ -162,13 +162,13 @@ With callback_runner, the workflow is the following:
 
 `callback runner` takes as a parameter the reply and the callback associated to that reply and meant to be called.
 
-** Parameters **
+**Parameters**
 
 |Type|Name|Description|
 |----|----|-----------|
 |const std::function<void(reply&, const reply_callback_t& callback)>&|callback_runner|Callback to be executed once each command reply is received|
 
-** Return value **
+**Return value**
 
 Reference to the current instance of the redis_client.
 
