@@ -99,7 +99,7 @@ The command is not effectively sent immediately but stored in an internal buffer
 |const std::vector<std::string>&|redis_cmd|Vector of std::string containing the command to be executed. Each item in the vector is supposed to be one `word` of the command like `{ "GET", "hello" }`|
 |const reply_callback&|callback|Callback to be executed once reply has been received by the redis server|
 
-** Return value **
+**Return value**
 
 Reference to the current instance of the redis_client.
 
