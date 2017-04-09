@@ -5,18 +5,35 @@ Please do not use `cpp_redis::redis_client` to subscribe to some Redis channels 
 * `cpp_redis::redis_client` is not meant for that
 
 
+
+
 # Methods
 
 ## connect
 ```cpp
 void connect(const std::string& host = "127.0.0.1", unsigned int port = 6379, const disconnection_handler& handler = nullptr)
 ```
-Connects to the Redis Server. Connection is done synchronously.
-Throws redis_error in case of failure or if client if already connected.
 
-Also sets the disconnection handler which is called whenever a disconnection has occurred.
+**Description**
+
+Connects to the Redis Server. The connection is done synchronously.
+Throws redis_error in the case of a failure or if client if already connected.
+
+Also, sets the disconnection handler which is called whenever a disconnection has occurred.
 
 Disconnection handler is an `std::function<void(redis_subscriber&)>`.
+
+**Parameters**
+
+|Type|Name|Description|
+|----|----|-----------|
+|const std::string&|host|Host to be connected to|
+|unsigned int|port|Port of the hot to be connected to|
+|const disconnection_handler&|handler|Callback to be called on client disconnection|
+
+**Return Value**
+
+None.
 
 ## disconnect
 ```cpp
