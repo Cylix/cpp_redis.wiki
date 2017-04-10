@@ -14,48 +14,125 @@ The client supports `asynchronous` requests, as well as `synchronous` ones. More
 ```cpp
 void connect(const std::string& host = "127.0.0.1", unsigned int port = 6379, const disconnection_handler& handler = nullptr)
 ```
+
+**Description**
+
 Connects to the Redis Server. Connection is done synchronously.
 Throws redis_error in case of failure or if client if already connected.
 
 Also sets the disconnection handler which is called whenever a disconnection has occurred.
 Disconnection handler is an `std::function<void(redis_client&)>`.
 
+**Parameters**
+
+|Type|Name|Description|
+|----|----|-----------|
+|const std::string&|host|Host to be connected to|
+|unsigned int|port|Port of the hot to be connected to|
+|const disconnection_handler&|handler|Callback to be called on client disconnection|
+
+**Return Value**
+
+None.
+
+
+
+
 ## disconnect
 ```cpp
 void disconnect(void)
 ```
-Disconnects client from remote host.
-Throws redis_error if client is not connected to any server.
+
+**Description**
+
+Disconnects client from the remote host.
+Throws redis_error if the client is not connected to any server.
+
+**Parameters**
+
+None.
+
+**Return Value**
+
+None.
+
+
+
 
 ## is_connected
 ```cpp
 bool is_connected(void)
 ```
+
+**Description**
+
 Returns whether the client is connected or not.
+
+**Parameters**
+
+None.
+
+**Return Value**
+
+Whether the client is connected or not.
+
+
+
+
 
 ## send
 ```cpp
-std::future send(const std::vector<std::string>& redis_cmd)
+future send(const std::vector<std::string>& redis_cmd)
 ```
+
+**Description**
+
 Sends a command and returns a future to handle the reply.
 
-The command is not effectively sent immediately, but stored inside an internal buffer until `commit()` is called.
+The command is not effectively sent immediately but stored in an internal buffer until `commit()` is called.
+
+**Parameters**
+
+|Type|Name|Description|
+|----|----|-----------|
+|const std::vector<std::string>&|redis_cmd|Host to be connected to|
+
+**Return Value**
+
+std::future<cpp_redis::reply> that can be used to access the reply.
+
+
+
 
 ## commit
 ```cpp
 future_client& commit(void)
 ```
+
+**Description**
+
 Sends all the commands that have been stored by calling `send()` since the last `commit()` call to the redis server.
 
 That is, pipelining is supported in a very simple and efficient way: `client.send(...).send(...).send(...).commit()` will send the 3 commands at once (instead of sending 3 network requests, one for each command, as it would have been done without pipelining).
 
-Pipelined commands are `always` removed from the buffer, even in case of error (for example, calling `commit` while the client is not connected, something that throws an exception).
+Pipelined commands are `always` removed from the buffer, even in the case of an error (for example, calling `commit` while the client is not connected, something that throws an exception).
 
 `commit()` works asynchronously: it returns immediately after sending the queued requests and replies are processed asynchronously.
 
-Another version of `commit()`, `sync_commit()`, provides a synchronous version of the commit function. It sends all the requests and wait that all replies are received.
+Another version of `commit()`, `sync_commit()`, provides a synchronous version of the commit function. It sends all the requests and waits that all replies are received.
 
 `sync_commit()` also support timeout, using `std::chrono`: `client.sync_commit(std::chrono::milliseconds(100));`.
+
+**Parameters**
+
+None.
+
+**Return value**
+
+Reference to the current instance of the future_client object.
+
+
+
 
 ## Commands
 The following list contains all the supported commands. If a command is missing or that the method to call that command is not convenient, please consider using the `send()` method directly.
