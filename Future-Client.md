@@ -95,7 +95,7 @@ The command is not effectively sent immediately but stored in an internal buffer
 
 |Type|Name|Description|
 |----|----|-----------|
-|const std::vector<std::string>&|redis_cmd|Host to be connected to|
+|const std::vector<std::string>&|redis_cmd|Vector of std::string containing the command to be executed. Each item in the vector is supposed to be one word of the command like `{ "GET", "hello" }`|
 
 **Return Value**
 
