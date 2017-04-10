@@ -28,7 +28,7 @@ Disconnection handler is an `std::function<void(redis_subscriber&)>`.
 |Type|Name|Description|
 |----|----|-----------|
 |const std::string&|host|Host to be connected to|
-|unsigned int|port|Port of the hot to be connected to|
+|unsigned int|port|Port of the hot to be connected to. If port is 0, host will be considered as a path to a unix socket and port will be ignored.|
 |const disconnection_handler&|handler|Callback to be called on client disconnection|
 
 **Return Value**
