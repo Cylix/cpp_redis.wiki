@@ -40,7 +40,7 @@ To learn more about `tacopie io_service`, please refer to [the dedicated wiki pa
 # Windows Runtime Library configuration
 By default, cpp_redis is compiled using the /MT Runtime Library configuration.
 
-You can use the `MSVC_RUNTIME_LIBRARY_CONFIG` Cmake variable to override this setting and choose the Runtime Library of your choice (/MT, /MD, /MTd, /MDd, ...).
+You can use the `MSVC_RUNTIME_LIBRARY_CONFIG` Cmake variable to override this setting and choose the Runtime Library of your choice (/MT, /MD, ...).
 
 ```bash
 cmake .. -DMSVC_RUNTIME_LIBRARY_CONFIG=/MD
