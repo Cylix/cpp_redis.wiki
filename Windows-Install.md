@@ -17,8 +17,10 @@ git clone https://github.com/Cylix/cpp_redis.git
 cd cpp_redis
 # Get tacopie submodule
 git submodule init && git submodule update
-# Generate the Makefile using CMake
+# Generate the VC++ solution using CMake
 cmake .
+# Generate the VC++ solution using CMake, for x64 platform
+cmake . -G "Visual Studio 15 2017 Win64" # Or any other valid platform/compiler version.
 ```
 
 This will generate a `cpp_redis.sln` file (that is, a Visual Studio solution).
