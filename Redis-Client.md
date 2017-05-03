@@ -52,7 +52,7 @@ Throws redis_error if the client is not connected to any server.
 
 |Type|Name|Description|
 |----|----|-----------|
-|bool|wait_for_removal|When sets to true, `disconnect` blocks until the underlying TCP server has been effectively removed from the `io_service` and that all the underlying callbacks have completed.|
+|bool|wait_for_removal|When sets to true, `disconnect` blocks until the underlying TCP client has been effectively removed from the `io_service` and that all the underlying callbacks have completed.|
 
 **Return value**
 
