@@ -128,6 +128,8 @@ Another version of `commit()`, `sync_commit()`, provides a synchronous version o
 
 `sync_commit()` also support timeout, using `std::chrono`: `client.sync_commit(std::chrono::milliseconds(100));`.
 
+**Please note that, while `commit()` can safely be called from inside a reply callback, calling `sync_commit()` from inside a reply callback is not permitted and will lead to undefined behavior, mostly deadlock.**
+
 **Parameters**
 
 None.
