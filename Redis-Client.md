@@ -199,6 +199,13 @@ redis_client& bitpos(const std::string& key, int bit, int start, int end, const 
 redis_client& blpop(const std::vector<std::string>& keys, int timeout, const reply_callback_t& reply_callback = nullptr)
 redis_client& brpop(const std::vector<std::string>& keys, int timeout, const reply_callback_t& reply_callback = nullptr)
 redis_client& brpoplpush(const std::string& src, const std::string& dst, int timeout, const reply_callback_t& reply_callback = nullptr)
+template <typename T, typename... Ts>
+redis_client& client_kill(const std::string& host, int port, const T& arg, const Ts&... args)
+redis_client& client_kill(const std::string& host, int port)
+template <typename... Ts>
+redis_client& client_kill(const char* host, int port, const Ts&... args)
+template <typename T, typename... Ts>
+redis_client& client_kill(const T&, const Ts&...)
 redis_client& client_list(const reply_callback_t& reply_callback = nullptr)
 redis_client& client_getname(const reply_callback_t& reply_callback = nullptr)
 redis_client& client_pause(int timeout, const reply_callback_t& reply_callback = nullptr)
@@ -393,3 +400,5 @@ redis_client& zrevrange(const std::string& key, double start, double stop, bool 
 redis_client& zrevrange(const std::string& key, const std::string& start, const std::string& stop, bool withscores = false, const reply_callback_t& reply_callback = nullptr)
 redis_client& zscore(const std::string& key, const std::string& member, const reply_callback_t& reply_callback = nullptr)
 ```
+
+For an example of the `client_kill` command, please review this [part of the wiki](https://github.com/Cylix/cpp_redis/wiki/Examples#kill).
