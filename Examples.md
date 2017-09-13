@@ -29,6 +29,8 @@
 
 #ifdef _WIN32
 #include <Winsock2.h>
+// We need to include Ws2_32.lib. If the following doesn't work link it with other means
+#pragma comment(lib, "ws2_32.lib")
 #endif /* _WIN32 */
 
 int
