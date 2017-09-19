@@ -18,7 +18,7 @@ void connect(const std::string& host = "127.0.0.1", unsigned int port = 6379, co
 **Description**
 
 Connects to the Redis Server. Connection is done synchronously.
-Throws redis_error in the case of a failure or if the client is already connected.
+Throws `redis_error` in the case of a failure or if the client is already connected.
 
 Also, sets the disconnection handler which is called whenever a disconnection has occurred.
 Disconnection handler is an `std::function<void(redis_client&)>`.
@@ -46,7 +46,7 @@ void disconnect(bool wait_for_removal = false)
 **Description**
 
 Disconnects client from remote host.
-Throws redis_error if the client is not connected to any server.
+Throws `redis_error` if the client is not connected to any server.
 
 **Parameters**
 
@@ -104,7 +104,7 @@ The command is not effectively sent immediately but stored in an internal buffer
 
 **Return value**
 
-Reference to the current instance of the redis_client.
+Reference to the current instance of the `redis_client`.
 
 
 
@@ -136,7 +136,7 @@ None.
 
 **Return value**
 
-Reference to the current instance of the redis_client.
+Reference to the current instance of the `redis_client`.
 
 
 
@@ -151,7 +151,7 @@ redis_client& set_callback_runner(const std::function<void(reply&, const reply_c
 
 `set_callback_runner` is a method that allows you to set a callback which is executed whenever a reply callback is going to be executed and allows you to run this reply callback by yourself.
 
-This can be useful in the case you need to execute pre and after callback hooks.
+This can be useful in the case you need to execute `pre` and `after` callback hooks.
 
 `set_callback_runner` sets the callback runner globally to the `redis_client` instance, meaning that all replies callbacks will have to be run by the callback_runner since the `redis_client` will not run any callbacks by himself.
 
@@ -175,7 +175,7 @@ With callback_runner, the workflow is the following:
 
 **Return value**
 
-Reference to the current instance of the redis_client.
+Reference to the current instance of the `redis_client`.
 
 
 
