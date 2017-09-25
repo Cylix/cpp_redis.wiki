@@ -3,7 +3,6 @@
 * [Custom network module](https://github.com/Cylix/cpp_redis/wiki/Custom-network-module)
 * [Redis Client](https://github.com/Cylix/cpp_redis/wiki/Redis-Client)
 * [Redis Subscriber](https://github.com/Cylix/cpp_redis/wiki/Redis-Subscriber)
-* [Future Client](https://github.com/Cylix/cpp_redis/wiki/Future-Client)
 * [Replies](https://github.com/Cylix/cpp_redis/wiki/Replies)
 * [Logger](https://github.com/Cylix/cpp_redis/wiki/Logger)
 * [Examples](https://github.com/Cylix/cpp_redis/wiki/Examples)
