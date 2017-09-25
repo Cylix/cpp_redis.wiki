@@ -14,7 +14,7 @@ The library is available on all platforms: Linux, Mac and Windows.
 cpp_redis is composed of 4 major parts:
 * A [Redis Client](https://github.com/Cylix/cpp_redis/wiki/Redis-Client), the client that provides communication with a Redis Server
 * A [Redis Subscriber](https://github.com/Cylix/cpp_redis/wiki/Redis-Subscriber) intended to be used for PUB/SUB communication.
-* A [Future Client](https://github.com/Cylix/cpp_redis/wiki/Future-Client), `redis_client` returning `std::future` objects to handle replies.
+* A [Sentinel Client](https://github.com/Cylix/cpp_redis/wiki/Sentinel-Client) providing support for sentinels.
 * [Replies](https://github.com/Cylix/cpp_redis/wiki/Replies) that contains the replies returned by the Redis Server
 
 ## Wiki
@@ -24,7 +24,7 @@ The wiki contains documentation for the following elements:
 * [Custom network module](https://github.com/Cylix/cpp_redis/wiki/Custom-network-module)
 * [Redis Client](https://github.com/Cylix/cpp_redis/wiki/Redis-Client)
 * [Redis Subscriber](https://github.com/Cylix/cpp_redis/wiki/Redis-Subscriber)
-* [Future Client](https://github.com/Cylix/cpp_redis/wiki/Future-Client)
+* [Sentinel Client](https://github.com/Cylix/cpp_redis/wiki/Sentinel-Client)
 * [Replies](https://github.com/Cylix/cpp_redis/wiki/Replies)
 * [Logger](https://github.com/Cylix/cpp_redis/wiki/Logger)
 * [Examples](https://github.com/Cylix/cpp_redis/wiki/Examples)
