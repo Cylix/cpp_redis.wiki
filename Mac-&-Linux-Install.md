@@ -7,7 +7,7 @@ The library is based on `cmake` for the compilation. In order to build the libra
 ```bash
 # Clone the project
 git clone https://github.com/Cylix/cpp_redis.git
-# Go inside the the project directory
+# Go inside the project directory
 cd cpp_redis
 # Get tacopie submodule
 git submodule init && git submodule update
