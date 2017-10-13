@@ -38,8 +38,8 @@ Finally, you just have to include `<cpp_redis/cpp_redis>` in your source files.
 
 Please refer to [this page of the wiki](https://github.com/Cylix/cpp_redis/wiki/Compilation-and-installation-options).
 
-# Special note
-
+# Troubleshooting
+## Runtime Library
 If you have a warning like the following when trying to link the library with your project:
 
 ```
@@ -51,3 +51,12 @@ This is because there is a conflict between the Runtime Library used to compile 
 By default, cpp_redis is compiled using /MT mode, but you can use the `MSVC_RUNTIME_LIBRARY_CONFIG` cmake variable to override this setting.
 
 Please refer to [this page of the wiki](https://github.com/Cylix/cpp_redis/wiki/Compilation-and-installation-options).
+
+## ws2_32
+Sometimes, it appears that CMake does not get along very well with Visual Studio and fails to generate project files with linkage against ws2_32.
+
+If you get errors such as `undefined external symbol _impl_socket`, this is probably the case.
+
+If so, manually add it the link as follow:
+`(tacopie)Project->Properties->Librarian->Additional Dependencies->(input)ws2_32.lib`
+
