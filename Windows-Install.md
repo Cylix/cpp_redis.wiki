@@ -30,7 +30,7 @@ If you need any other settings or if this configuration is not compatible with y
 * then properties
 * finally update the corresponding target and build tools version (or any other relevant settings)
 
-Otherwise, you will need to build tacopie using CMake.
+Otherwise, you will need to build cpp_redis using CMake.
 
 Once built, you can update your VC++ project configuration:
 * *VC++ Directories > Include Directories*: Add `CPP_REDIS_FOLDER_PATH/includes` and `CPP_REDIS_FOLDER_PATH/tacopie/includes` (with the appropriate value of `CPP_REDIS_FOLDER_PATH`).
