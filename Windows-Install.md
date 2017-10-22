@@ -2,6 +2,44 @@
 * C++11
 
 # Compiling and installing
+## Visual Studio Solution
+This documentation aims to provide the building steps for a Windows environment containing the following tools:
+* Appropriate terminal/shell
+* Git (throw command-line)
+* VS 2012+ (for C++11 support)
+
+The library provides a MSVC15 solution located in `msvc15` that you can use if you want to quickly build the library without CMake.
+
+In order to build the library, you have to open a terminal and follow these steps:
+
+```bash
+# Clone the project
+git clone https://github.com/Cylix/cpp_redis.git
+# Go inside the the project directory
+cd cpp_redis
+# Get tacopie submodule
+git submodule init && git submodule update
+```
+
+Then, you can open the cpp_redis solution in the `msvc15` directory of the repository and build the solution in the configuration (Debug, Release, ...) and for the platform (32, 64) of your choice.
+
+Note that this solution is configured to target Windows 8.1 with the build tools v140.
+
+If you need any other settings or if this configuration is not compatible with your environment, you will need to re-configure the solution:
+* right click on the cpp_redis solution in visual studio
+* then properties
+* finally update the corresponding target and build tools version (or any other relevant settings)
+
+Otherwise, you will need to build tacopie using CMake.
+
+Once built, you can update your VC++ project configuration:
+* *VC++ Directories > Include Directories*: Add `CPP_REDIS_FOLDER_PATH/includes` and `CPP_REDIS_FOLDER_PATH/tacopie/includes` (with the appropriate value of `CPP_REDIS_FOLDER_PATH`).
+* *VC++ Directories > Library Directories*: Add `CPP_REDIS_FOLDER_PATH/{Debug|Release|...}/` (with the appropriate value of `CPP_REDIS_FOLDER_PATH` and configuration).
+* *Linker > Input > Additional Dependencies*: Add `cpp_redis.lib` and `tacopie.lib`.
+
+Finally, you just have to include `<cpp_redis/cpp_redis>` in your source files.
+
+## CMake
 This documentation aims to provide the building steps for a Windows environment containing the following tools:
 * Appropriate terminal/shell
 * Git (throw command-line)
